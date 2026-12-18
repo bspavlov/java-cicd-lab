@@ -1,0 +1,19 @@
+replicaCount: 1
+image:
+  repository: task-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8080
+database:
+  url: "jdbc:postgresql://postgres:5432/tasks"
+  user: "tasks"
+  passwordSecretName: "task-api-db"
+  passwordSecretKey: "password"
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
