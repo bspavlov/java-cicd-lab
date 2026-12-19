@@ -17,8 +17,8 @@ public class TaskService {
             throw new IllegalArgumentException("Title must not be blank");
         }
         String normalized = title.strip();
-        if (normalized.length() > 200) {
-            throw new IllegalArgumentException("Title must be at most 200 characters");
+        if (normalized.length() > 100) {
+            throw new IllegalArgumentException("Title must be at most 100 characters");
         }
         return repository.insert(normalized);
     }

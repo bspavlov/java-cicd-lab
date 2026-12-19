@@ -46,3 +46,20 @@ jobs:
           name: task-api-jar
           path: target/task-api-0.1.0.jar
           if-no-files-found: error
+
+  inspect-artifact:
+    needs: build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download JAR from build job
+        uses: actions/download-artifact@v7
+        with:
+          name: task-api-jar
+          path: dist
+
+      - name: Inspect downloaded files
+        run: |
+          echo "Downloaded artifacts:"
+          ls -lh dist/
+          file dist/*.jar
