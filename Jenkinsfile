@@ -10,7 +10,14 @@ pipeline {
 
     stages {
         stage('Checkout') {
-            steps { checkout scm }
+
+            steps {
+                script {
+                    def scmVars = checkout scm
+                    env.GIT_BRANCH = scmVars.GIT_BRANCH
+                    echo "Captured GIT_BRANCH = ${env.GIT_BRANCH}"
+                }
+            }
         }
         stage('Tool versions') {
             steps {
