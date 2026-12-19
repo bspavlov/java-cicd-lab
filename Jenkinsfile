@@ -43,9 +43,21 @@ pipeline {
             }
         }
         stage('Docker image') {
-            when { branch 'main' }
-            steps { sh 'docker build -t task-api:${BUILD_NUMBER} .' }
+            when {
+                expression {
+                    env.BRANCH_NAME == 'main' ||
+                    env.GIT_BRANCH == 'origin/main'
+                }
+            }
+
+            steps {
+                sh '''
+                    docker build -t task-api:${BUILD_NUMBER} .
+                    docker image inspect task-api:${BUILD_NUMBER}
+                '''
+            }
         }
+
     }
 
     post {
