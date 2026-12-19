@@ -21,7 +21,7 @@ class TaskServiceTest {
         Task task = service.create("  Read Jenkinsfile  ");
 
         assertEquals(42, task.id());
-        assertEquals("Read Jenkinsfile1", task.title());
+        assertEquals("Read Jenkinsfile", task.title());
         verify(repository).insert("Read Jenkinsfile");
     }
 
