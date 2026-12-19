@@ -42,6 +42,11 @@ pipeline {
                 }
             }
         }
+        stage('Debug Env') {
+            steps {
+                sh 'echo "BRANCH_NAME=$BRANCH_NAME | GIT_BRANCH=$GIT_BRANCH"'
+            }
+        }
         stage('Docker image') {
             when {
                 expression {
