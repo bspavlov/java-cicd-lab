@@ -23,6 +23,25 @@ pipeline {
             // Maven Failsafe runs the *IT tests during verify.
             steps { sh 'mvn -B -ntp clean verify' }
         }
+        stage('SonarQube Analysis') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'sonar-token',
+                        variable: 'SONAR_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        mvn -B -ntp \
+                          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                          -Dsonar.projectKey=java-cicd-lab \
+                          -Dsonar.host.url=http://127.0.0.1:9000 \
+                          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
+                          -Dsonar.qualitygate.wait=true
+                    '''
+                }
+            }
+        }
         stage('Docker image') {
             when { branch 'main' }
             steps { sh 'docker build -t task-api:${BUILD_NUMBER} .' }
